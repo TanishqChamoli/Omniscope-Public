@@ -1,0 +1,102 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: omniscope-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-omniscope}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-omniscope}
+      POSTGRES_DB: ${POSTGRES_DB:-omniscope}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    # Internal-only: reachable by the proxy over the compose network, never
+    # published to the host.
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-omniscope} -d ${POSTGRES_DB:-omniscope}"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 5
+
+  proxy:
+    build:
+      context: ./proxy
+    container_name: omniscope-proxy
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: ${POSTGRES_HOST:-postgres}
+      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      POSTGRES_USER: ${POSTGRES_USER:-omniscope}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-omniscope}
+      POSTGRES_DB: ${POSTGRES_DB:-omniscope}
+      # Admin dashboard basic-auth credentials (change before exposing publicly).
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASS: ${ADMIN_PASS:-admin}
+      # AIS Stream API key — kept server-side, never exposed to the browser bundle.
+      AISSTREAM_API_KEY: ${AISSTREAM_API_KEY:-}
+      # ACLED conflict-data credentials — OAuth2 password grant, never exposed to the client.
+      ACLED_USERNAME: ${ACLED_USERNAME:-}
+      ACLED_PASSWORD: ${ACLED_PASSWORD:-}
+      ACLED_CLIENT_ID: ${ACLED_CLIENT_ID:-}
+      # OpenAIP API key — server-side only, gates /api/airspace (restricted/special-use
+      # airspace polygons). Absent → /api/airspace serves an empty list (no crash).
+      OPENAIP_API_KEY: ${OPENAIP_API_KEY:-}
+      # NGA MSI ASAM piracy feed URL — env-overridable so ops can repoint it without a
+      # code change if the upstream endpoint moves (harmless when unset; uses default).
+      ASAM_URL: ${ASAM_URL:-}
+    # Published to the host loopback only (handy for curl/debugging the flight
+    # API directly). Production traffic still flows through nginx → proxy:8787.
+    ports:
+      - "127.0.0.1:${PROXY_HOST_PORT:-8787}:8787"
+    expose:
+      - "8787"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8787/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+      retries: 5
+
+  # Embedded Postgres web UI for ad-hoc SQL, reached only via the proxy's
+  # authenticated /admin/db/* reverse proxy (no host port published). pgweb
+  # auto-reads PGWEB_DATABASE_URL; the image's entrypoint already binds
+  # 0.0.0.0:8081, so no command override is needed.
+  pgweb:
+    image: sosedoff/pgweb:0.16.2
+    container_name: omniscope-pgweb
+    restart: unless-stopped
+    environment:
+      PGWEB_DATABASE_URL: postgres://${POSTGRES_USER:-omniscope}:${POSTGRES_PASSWORD:-omniscope}@postgres:5432/${POSTGRES_DB:-omniscope}?sslmode=disable
+    expose:
+      - "8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_CESIUM_ION_TOKEN: ${VITE_CESIUM_ION_TOKEN:?VITE_CESIUM_ION_TOKEN must be set in .env (get a free token at https://ion.cesium.com/tokens)}
+        VITE_FIRMS_API_KEY: ${VITE_FIRMS_API_KEY:-}
+        VITE_FLIGHTS_API_BASE: ${VITE_FLIGHTS_API_BASE:-/api/flights}
+        VITE_CABLES_BASE_URL: ${VITE_CABLES_BASE_URL:-/api/cables}
+        VITE_EONET_BASE_URL: ${VITE_EONET_BASE_URL:-https://eonet.gsfc.nasa.gov/api/v3}
+        VITE_USGS_VOLCANO_BASE_URL: ${VITE_USGS_VOLCANO_BASE_URL:-https://volcanoes.usgs.gov}
+        VITE_DEFAULT_IMAGERY_ASSET_ID: ${VITE_DEFAULT_IMAGERY_ASSET_ID:-3}
+    container_name: omniscope-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_HOST_PORT:-80}:80"
+    depends_on:
+      proxy:
+        condition: service_started
+
+volumes:
+  postgres_data:

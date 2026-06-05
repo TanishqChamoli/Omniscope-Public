@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local tooling & scratch state (not published)
+.roko/
+.beads/
+notes/
+
+# Local-only / stray files (kept on disk, not tracked)
+.a2-areascan.patch
+
+# docs/ holds local scratch notes (ignored) — EXCEPT docs/screenshots/, whose
+# images the public README embeds and therefore MUST be tracked. Ignoring the
+# dir's *contents* (not the dir itself) lets the negation re-include screenshots.
+/docs/*
+!/docs/screenshots/

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Omniscope · Admin</title>
+  <!-- Relative paths so the dashboard works mounted at /admin/ -->
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◎</span>
+      <span class="title">OMNISCOPE</span>
+      <span class="subtitle">collector admin</span>
+    </div>
+    <div class="db-stats" id="db-stats">
+      <span class="stat"><span class="stat-label">tables</span><span class="stat-value" id="db-tables">—</span></span>
+      <span class="stat"><span class="stat-label">snapshots</span><span class="stat-value" id="db-snapshots">—</span></span>
+      <span class="stat"><span class="stat-label">db size</span><span class="stat-value" id="db-size">—</span></span>
+      <span class="stat status-dot" id="conn-dot" title="connection status"></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="pane pane-collectors">
+      <div class="pane-head">
+        <h2>Collectors</h2>
+        <span class="hint" id="updated-at">refreshing every 2s…</span>
+      </div>
+      <div class="table-wrap">
+        <table class="collectors">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Status</th>
+              <th>Interval</th>
+              <th>Last Run</th>
+              <th>Throughput</th>
+              <th>Runs</th>
+              <th>Fails</th>
+              <th>Last Error</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="collectors-body">
+            <tr class="empty"><td colspan="9">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="pane pane-db">
+      <div class="pane-head">
+        <h2>Database&nbsp;Query</h2>
+        <a class="hint open-new" href="db/" target="_blank" rel="noopener">open pgweb ↗</a>
+      </div>
+      <iframe id="pgweb" class="pgweb" src="db/" title="pgweb database UI"></iframe>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

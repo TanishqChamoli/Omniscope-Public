@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+.git
+.github
+notes
+proxy/node_modules
+**/*.log
+.DS_Store
+.vscode
+.idea
+.roko

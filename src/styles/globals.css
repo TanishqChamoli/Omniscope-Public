@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #0a0e14;
+  --bg-panel: #11161e;
+  /* Card/divider border. Kept subtle for the Palantir dark aesthetic but must
+     stay VISIBLE against --bg-panel (#11161e): the old #1f2937 sat at ~1.2:1
+     contrast (effectively invisible), so framed controls read as borderless.
+     #374151 (~1.8:1) clearly delineates each LayerControlShell card + the
+     tree indentation guides while remaining unobtrusive. */
+  --border-subtle: #374151;
+  --accent-amber: #f59e0b;
+  --accent-cyan: #22d3ee;
+  --accent-red: #ef4444;
+  /* Extended accent palette — maps ad-hoc Tailwind colors to tokens */
+  --accent-purple: #a855f7;   /* purple-500  — satellites, SGP4 badges */
+  --accent-green: #34d399;    /* emerald-400 — elevation high, healthy states */
+  --accent-yellow: #fbbf24;   /* amber-300   — wildfire low intensity */
+  --accent-orange: #fb923c;   /* orange-400  — wildfire moderate, GPS jam */
+  /* Glow shadows — use as box-shadow for active/highlighted elements */
+  --shadow-glow-amber: 0 0 14px rgba(245, 158, 11, 0.55);
+  --shadow-glow-cyan: 0 0 14px rgba(34, 211, 238, 0.55);
+  --shadow-glow-red:  0 0 14px rgba(239, 68, 68, 0.45);
+  --shadow-panel:     0 0 30px rgba(0, 0, 0, 0.5);
+  /* Panel geometry tokens */
+  --radius-panel: 8px;
+  --radius-card:  2px;
+  --radius-btn:   6px;
+  --text-primary: #e5e7eb;
+  --text-muted: #9ca3af;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+/* Hide Cesium default widgets styling conflicts */
+.cesium-viewer-bottom {
+  display: none !important;
+}
+
+.cesium-viewer .cesium-widget-credits {
+  display: none !important;
+}
+
+/* Area Scan crosshair affordance — while Shift is held during an active scan,
+   signal that Shift+Click on the globe will drop the scan center. Toggled via
+   the `area-scan-arming` body class from AreaScanPanel. !important beats
+   Cesium's inline canvas cursor during camera interaction. */
+body.area-scan-arming .cesium-widget,
+body.area-scan-arming .cesium-widget canvas {
+  cursor: crosshair !important;
+}
+
+/* Draw-tools crosshair affordance — while a MEASURE/TRIPWIRE draw mode is
+   active, show a crosshair over the globe so the user knows clicks place
+   vertices. Toggled via the `draw-mode-active` body class from Globe.tsx.
+   !important beats Cesium's inline canvas cursor during camera interaction. */
+body.draw-mode-active .cesium-widget,
+body.draw-mode-active .cesium-widget canvas {
+  cursor: crosshair !important;
+}
+
+/* ── Atmospheric overlays ─────────────────────────────────────────────────
+   All overlays are pointer-events:none and position:absolute/fixed.
+   They sit above the globe without intercepting any clicks.
+   ─────────────────────────────────────────────────────────────────────── */
+
+/* Scanline overlay — subtle CRT / Palantir feel. Opacity raised from 3% → 6%
+   so the effect reads on a dark background while staying unobtrusive.       */
+.scanline-overlay {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.09) 2px,
+    rgba(0, 0, 0, 0.09) 3px
+  );
+  pointer-events: none;
+}
+
+/* Radial vignette — pushes darkness toward the viewport edges so the globe
+   reads as the visual centre of the composition.                            */
+.vignette-overlay {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(0, 0, 0, 0.60) 100%
+  );
+  pointer-events: none;
+}
+
+/* Dot-matrix grid — faint structural texture on the app chrome / splash.
+   24 px cell size keeps it subtle at typical viewing distances.             */
+.app-grid-texture {
+  background-image: radial-gradient(
+    circle,
+    rgba(31, 41, 55, 0.65) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* ── Glow utility classes ─────────────────────────────────────────────────
+   Apply to any element that should "light up" with an ambient glow.
+   Pairs with the --shadow-glow-* tokens defined in :root above.            */
+
+.glow-amber { box-shadow: var(--shadow-glow-amber); }
+.glow-cyan  { box-shadow: var(--shadow-glow-cyan); }
+.glow-red   { box-shadow: var(--shadow-glow-red); }
+
+/* ── HUD bracket corners ──────────────────────────────────────────────────
+   Angular corner-notch accents (Palantir/Gotham aesthetic). Apply to any
+   panel or chrome element to get top-left + bottom-right amber brackets.
+   NOTE: do NOT add `position: relative` here — in Tailwind v4, unlayered CSS
+   beats @layer utilities, so setting position here would override Tailwind's
+   `fixed`/`relative`/`absolute` utility classes on the same element. The
+   ::before/::after pseudo-elements use `position: absolute` and are contained
+   by whatever positioned ancestor the element already is (fixed, absolute,
+   relative — all work). Each consumer must supply its own position class.   */
+
+.hud-bracket::before,
+.hud-bracket::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--accent-amber);
+  border-style: solid;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hud-bracket::before {
+  top: -1px; left: -1px;
+  border-width: 1px 0 0 1px; /* top-left corner */
+}
+
+.hud-bracket::after {
+  bottom: -1px; right: -1px;
+  border-width: 0 1px 1px 0; /* bottom-right corner */
+}
+
+/* ── Panel glass depth ────────────────────────────────────────────────────
+   Glassmorphic panel base — layered translucent background, backdrop blur,
+   and an inset top-edge highlight that simulates light on the glass face.  */
+
+.panel-glass {
+  background-color: rgba(17, 22, 30, 0.85);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0%,
+    transparent 25%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(31, 41, 55, 1.0);
+  box-shadow:
+    0 0 30px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* ── Keyframe animations ──────────────────────────────────────────────────*/
+
+/* Pulse animation for loading dot */
+@keyframes pulse-amber {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-amber {
+  animation: pulse-amber 2s ease-in-out infinite;
+}
+
+/* Fade out animation */
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.animate-fade-out {
+  animation: fade-out 0.8s ease-out forwards;
+}
+
+/* Radar ping ring — expands from 0 → full scale and fades out.
+   Used by LoadingSplash to reinforce the radar-sweep aesthetic.             */
+@keyframes radar-ping {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-radar-ping {
+  animation: radar-ping 2.2s ease-out infinite;
+}
+
+/* Horizontal scan sweep — single pass top → bottom.
+   Used once on LoadingSplash initial load.                                  */
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-5%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.65;
+  }
+  92% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(105vh);
+    opacity: 0;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 2.4s ease-in-out 0.15s forwards;
+}
+
+/* Radix Tooltip fade-in (project has no tailwindcss-animate; use real keyframes) */
+@keyframes tooltip-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-slot="tooltip-content"][data-state="delayed-open"],
+[data-slot="tooltip-content"][data-state="instant-open"] {
+  animation: tooltip-fade-in 0.12s ease-out;
+}
+
+/* ── Reduced-motion overrides ─────────────────────────────────────────────
+   Suppress decorative CSS animations. Framer Motion's useReducedMotion()
+   handles component-level transitions separately.                           */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-amber,
+  .animate-radar-ping,
+  .animate-scan-sweep {
+    animation: none !important;
+  }
+
+  /* Remove the repeating-linear-gradient background flicker on scanlines;
+     replace with a static very-subtle tint so the element still darkens. */
+  .scanline-overlay {
+    background: rgba(0, 0, 0, 0.03);
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "static-p56a-dc",
+    "name": "P-56A Washington DC",
+    "type": "military",
+    "description": "Prohibited area surrounding the White House and National Mall. No flight operations permitted.",
+    "polygon": [[-77.045, 38.905], [-77.025, 38.905], [-77.025, 38.890], [-77.045, 38.890]],
+    "source": "static",
+    "severity": 5
+  },
+  {
+    "id": "static-p56b-dc",
+    "name": "P-56B Naval Observatory DC",
+    "type": "military",
+    "description": "Prohibited area surrounding the Vice President's residence at the Naval Observatory.",
+    "polygon": [[-77.072, 38.925], [-77.058, 38.925], [-77.058, 38.915], [-77.072, 38.915]],
+    "source": "static",
+    "severity": 5
+  },
+  {
+    "id": "static-area51",
+    "name": "Area 51 / Groom Lake",
+    "type": "military",
+    "description": "R-4808N restricted airspace over the Nevada Test and Training Range. Lethal force authorized.",
+    "polygon": [[-115.90, 37.30], [-115.65, 37.30], [-115.65, 37.20], [-115.75, 37.10], [-115.90, 37.10]],
+    "source": "static",
+    "severity": 5
+  },
+  {
+    "id": "static-whitesands",
+    "name": "White Sands Missile Range",
+    "type": "military",
+    "description": "R-5107 restricted airspace over active missile testing facility in New Mexico.",
+    "polygon": [[-106.80, 33.20], [-106.20, 33.20], [-106.20, 32.40], [-106.80, 32.40]],
+    "source": "static",
+    "severity": 5
+  },
+  {
+    "id": "static-edwards-afb",
+    "name": "Edwards AFB / R-2508",
+    "type": "military",
+    "description": "Large restricted airspace complex over Edwards Air Force Base and China Lake, California.",
+    "polygon": [[-118.30, 35.40], [-117.50, 35.40], [-117.50, 34.80], [-118.30, 34.80]],
+    "source": "static",
+    "severity": 4
+  },
+  {
+    "id": "static-nellis-range",
+    "name": "Nellis Test & Training Range",
+    "type": "military",
+    "description": "R-4806/4807 restricted airspace, Nevada. Active combat training and testing.",
+    "polygon": [[-116.50, 37.80], [-115.40, 37.80], [-115.40, 36.60], [-116.50, 36.60]],
+    "source": "static",
+    "severity": 4
+  },
+  {
+    "id": "static-north-korea",
+    "name": "North Korea Airspace (ZKKP FIR)",
+    "type": "political",
+    "description": "Entire DPRK airspace. No overflight permitted by most international carriers.",
+    "polygon": [[124.20, 43.00], [130.70, 43.00], [130.70, 39.50], [129.20, 38.30], [126.10, 37.70], [124.70, 38.00], [124.20, 39.80]],
+    "source": "static",
+    "severity": 5
+  },
+  {
+    "id": "static-ukraine-conflict",
+    "name": "Ukraine Conflict Zone",
+    "type": "political",
+    "description": "NOTAMs prohibit civil aviation over Ukraine due to ongoing armed conflict (since 2022).",
+    "polygon": [[22.13, 52.38], [40.22, 52.38], [40.22, 44.38], [33.00, 44.38], [28.00, 45.30], [22.13, 48.50]],
+    "source": "static",
+    "severity": 5
+  },
+  {
+    "id": "static-eastern-ukraine-buffer",
+    "name": "Eastern Ukraine Buffer (Russian side)",
+    "type": "political",
+    "description": "Russian airspace near Ukraine border restricted for civil aviation safety.",
+    "polygon": [[36.60, 52.00], [40.20, 52.00], [40.20, 48.00], [36.60, 48.00]],
+    "source": "static",
+    "severity": 4
+  },
+  {
+    "id": "static-crimea",
+    "name": "Crimea / Black Sea Restricted",
+    "type": "political",
+    "description": "Airspace over Crimea and northern Black Sea restricted due to conflict.",
+    "polygon": [[32.50, 46.20], [36.60, 46.20], [36.60, 44.30], [32.50, 44.30]],
+    "source": "static",
+    "severity": 5
+  },
+  {
+    "id": "static-north-sentinel",
+    "name": "North Sentinel Island",
+    "type": "civilian",
+    "description": "Indian government exclusion zone around uncontacted Sentinelese tribe. No approach permitted.",
+    "polygon": [[92.18, 11.62], [92.28, 11.62], [92.28, 11.52], [92.18, 11.52]],
+    "source": "static",
+    "severity": 3
+  },
+  {
+    "id": "static-disney-orlando",
+    "name": "Disney World Orlando TFR (P-803)",
+    "type": "civilian",
+    "description": "Permanent TFR/prohibited area over Walt Disney World Resort, Florida. No flights below 3000ft within 3nm.",
+    "polygon": [[-81.61, 28.44], [-81.54, 28.44], [-81.54, 28.37], [-81.61, 28.37]],
+    "source": "static",
+    "severity": 2
+  },
+  {
+    "id": "static-disney-anaheim",
+    "name": "Disneyland Anaheim TFR (P-802)",
+    "type": "civilian",
+    "description": "Permanent TFR/prohibited area over Disneyland Resort, California. No flights below 3000ft within 3nm.",
+    "polygon": [[-117.935, 33.822], [-117.905, 33.822], [-117.905, 33.808], [-117.935, 33.808]],
+    "source": "static",
+    "severity": 2
+  },
+  {
+    "id": "static-camp-david",
+    "name": "Camp David P-40",
+    "type": "military",
+    "description": "Prohibited area over the presidential retreat at Camp David, Maryland.",
+    "polygon": [[-77.48, 39.67], [-77.44, 39.67], [-77.44, 39.63], [-77.48, 39.63]],
+    "source": "static",
+    "severity": 5
+  },
+  {
+    "id": "static-iran-conflict",
+    "name": "Iran Overland Caution Area",
+    "type": "political",
+    "description": "Multiple NOTAMs advise caution for overflights of Iranian airspace due to regional tensions.",
+    "polygon": [[44.00, 39.80], [63.30, 39.80], [63.30, 25.00], [44.00, 25.00]],
+    "source": "static",
+    "severity": 3
+  },
+  {
+    "id": "static-iraq",
+    "name": "Iraq Airspace Caution",
+    "type": "political",
+    "description": "FAA advises extreme caution for US civil aviation over Iraq due to armed conflict and missile threats.",
+    "polygon": [[38.80, 37.40], [48.50, 37.40], [48.50, 29.00], [38.80, 29.00]],
+    "source": "static",
+    "severity": 3
+  },
+  {
+    "id": "static-somalia",
+    "name": "Somalia/Mogadishu Caution",
+    "type": "political",
+    "description": "Airspace over Somalia restricted below FL260 due to armed conflict and anti-aircraft threats.",
+    "polygon": [[41.00, 12.00], [51.40, 12.00], [51.40, -1.70], [41.00, -1.70]],
+    "source": "static",
+    "severity": 3
+  },
+  {
+    "id": "static-yemen",
+    "name": "Yemen Conflict Zone",
+    "type": "political",
+    "description": "FAA prohibits US civil aviation operations in Yemeni airspace (OYSC FIR).",
+    "polygon": [[42.50, 19.00], [54.00, 19.00], [54.00, 12.00], [42.50, 12.00]],
+    "source": "static",
+    "severity": 4
+  },
+  {
+    "id": "static-libya",
+    "name": "Libya Airspace",
+    "type": "political",
+    "description": "FAA prohibits US civil aviation in Libyan airspace (HLLL FIR) due to ongoing instability.",
+    "polygon": [[9.30, 33.20], [25.00, 33.20], [25.00, 19.50], [9.30, 19.50]],
+    "source": "static",
+    "severity": 4
+  },
+  {
+    "id": "static-pentagon",
+    "name": "Pentagon FRZ",
+    "type": "military",
+    "description": "Flight Restricted Zone around the Pentagon, Arlington VA.",
+    "polygon": [[-77.065, 38.876], [-77.048, 38.876], [-77.048, 38.866], [-77.065, 38.866]],
+    "source": "static",
+    "severity": 5
+  }
+]
